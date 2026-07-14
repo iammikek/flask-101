@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8011:8011"
+    environment:
+      - PORT=8011
+      - APP_HOST=0.0.0.0
+      - DB_DATABASE=/app/database/database.sqlite
+      - JWT_SECRET=docker-jwt-secret-for-flask-101-dev
+    volumes:
+      - app-data:/app/database
+
+volumes:
+  app-data:

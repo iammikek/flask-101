@@ -1,0 +1,12 @@
+"""WSGI / CLI entrypoint."""
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from app import create_app, main
+
+app = create_app()
+
+if __name__ == "__main__":
+    main()
